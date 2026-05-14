@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; padding: 24px; }
+  h2 { color: #7dd3fc; margin-bottom: 4px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+  .subtitle { color: #94a3b8; font-size: 12px; margin-bottom: 20px; }
+  .job-title { font-size: 13px; font-weight: 700; color: #f8fafc; background: #1e293b; border-left: 4px solid #38bdf8; padding: 8px 14px; border-radius: 4px; margin-bottom: 14px; }
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .stage { border: 2px solid #334155; border-radius: 10px; padding: 12px 16px; margin-bottom: 4px; }
+  .stage-1a { border-color: #6366f1; }
+  .stage-2  { border-color: #06b6d4; }
+  .stage-3  { border-color: #10b981; }
+  .stage-4  { border-color: #f59e0b; }
+  .stage-5  { border-color: #ef4444; }
+  .stage-p  { border-color: #a855f7; }
+  .stage-j2 { border-color: #14b8a6; }
+  .stage-label { font-size: 11px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+  .b-input  { background: #6366f1; color: #fff; }
+  .b-narrow { background: #334155; color: #94a3b8; }
+  .b-wide   { background: #dc2626; color: #fff; }
+  .b-action { background: #16a34a; color: #fff; }
+  .ops { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .op { font-size: 11px; padding: 3px 10px; border-radius: 4px; font-weight: 500; }
+  .op-narrow { background: #1e3a5f; color: #7dd3fc; border: 1px solid #1d4ed8; }
+  .op-wide   { background: #450a0a; color: #fca5a5; border: 1px solid #dc2626; }
+  .op-action { background: #14532d; color: #86efac; border: 1px solid #16a34a; }
+  .tasks-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+  .tasks-label { font-size: 10px; color: #64748b; margin-right: 4px; }
+  .task { font-size: 10px; padding: 2px 7px; border-radius: 3px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; }
+  .shuffle-arrow { text-align: center; padding: 6px 0; font-size: 11px; color: #f97316; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .shuffle-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, #f97316, transparent); max-width: 100px; }
+  .parallel { display: flex; gap: 10px; }
+  .parallel .stage { flex: 1; }
+  .footer { font-size: 10px; color: #64748b; margin-top: 6px; font-style: italic; }
+  .summary { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 12px 16px; margin-top: 10px; }
+  .summary h3 { font-size: 12px; color: #7dd3fc; margin-bottom: 8px; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sitem { font-size: 11px; color: #cbd5e1; }
+  .sitem span { color: #f8fafc; font-weight: 700; }
+  .divider { border: none; border-top: 1px dashed #334155; margin: 24px 0; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #94a3b8; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+  .job-block { margin-bottom: 30px; }
+  .warn { background: #451a03; border: 1px solid #f97316; border-radius: 6px; padding: 8px 12px; font-size: 11px; color: #fdba74; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h2>DAG · Stages · Tasks</h2>
+<p class="subtitle">2 Actions = 2 Jobs | Your full transformation chain analysed</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#6366f1"></div>Input Stage</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>Wide (Shuffle)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1d4ed8"></div>Narrow</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>Shuffle Boundary</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div>Action</div>
+</div>
+
+<!-- JOB 1 -->
+<div class="job-block">
+  <div class="job-title">⚡ JOB 1 — Triggered by T8: display(t7)</div>
+  <div class="flow">
+
+    <!-- Stage 1a + 1b parallel -->
+    <div class="parallel">
+      <div class="stage stage-1a">
+        <div class="stage-label">
+          <span style="color:#818cf8">STAGE 1a</span>
+          <span class="badge b-input">INPUT</span>
+          <span class="badge b-narrow">NARROW</span>
+        </div>
+        <div class="ops">
+          <div class="op op-narrow">📥 Scan source → t1</div>
+          <div class="op op-narrow">🔍 T1: t1.filter() → filtered_t1</div>
+        </div>
+        <div class="tasks-row">
+          <span class="tasks-label">Tasks:</span>
+          <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">Task 3</div><div class="task">…1 per partition</div>
+        </div>
+        <div class="footer">Runs in PARALLEL with Stage 1b. Each task = 1 partition of t1. Fully local, no network.</div>
+      </div>
+
+      <div class="stage stage-1a">
+        <div class="stage-label">
+          <span style="color:#818cf8">STAGE 1b</span>
+          <span class="badge b-input">INPUT</span>
+          <span class="badge b-narrow">NARROW</span>
+        </div>
+        <div class="ops">
+          <div class="op op-narrow">📥 Scan source → t2</div>
+          <div class="op op-narrow">🔍 T2: t2.filter() → filtered_t2</div>
+        </div>
+        <div class="tasks-row">
+          <span class="tasks-label">Tasks:</span>
+          <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…1 per partition</div>
+        </div>
+        <div class="footer">Runs in PARALLEL with Stage 1a. Each task = 1 partition of t2.</div>
+      </div>
+    </div>
+
+    <div class="shuffle-arrow">
+      <div class="shuffle-line"></div>
+      🔀 SHUFFLE 1 — JOIN: both sides shuffled/hashed by join key — Stage boundary
+      <div class="shuffle-line"></div>
+    </div>
+
+    <div class="stage stage-2">
+      <div class="stage-label">
+        <span style="color:#22d3ee">STAGE 2</span>
+        <span class="badge b-wide">WIDE: JOIN</span>
+      </div>
+      <div class="ops">
+        <div class="op op-wide">🔗 T3: filtered_t1.join(filtered_t2) → t3</div>
+      </div>
+      <div class="tasks-row">
+        <span class="tasks-label">Tasks:</span>
+        <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…200 (default shuffle partitions)</div>
+      </div>
+      <div class="footer">All rows with same join key from both sides land on same task. 200 tasks by default (spark.sql.shuffle.partitions).</div>
+    </div>
+
+    <div class="shuffle-arrow">
+      <div class="shuffle-line"></div>
+      🔀 SHUFFLE 2 — GROUPBY: rows hashed by groupBy key — Stage boundary
+      <div class="shuffle-line"></div>
+    </div>
+
+    <div class="stage stage-3">
+      <div class="stage-label">
+        <span style="color:#34d399">STAGE 3</span>
+        <span class="badge b-wide">WIDE: GROUPBY</span>
+      </div>
+      <div class="ops">
+        <div class="op op-wide">📦 T4: t3.groupBy([cols]).agg() → t4</div>
+      </div>
+      <div class="tasks-row">
+        <span class="tasks-label">Tasks:</span>
+        <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…200 default</div>
+      </div>
+      <div class="footer">All rows with same groupBy key guaranteed on same partition/task. Aggregation happens locally after that.</div>
+    </div>
+
+    <div class="shuffle-arrow">
+      <div class="shuffle-line"></div>
+      🔀 SHUFFLE 3 — ORDERBY: range partitioning for global sort — Stage boundary
+      <div class="shuffle-line"></div>
+    </div>
+
+    <div class="stage stage-4">
+      <div class="stage-label">
+        <span style="color:#fbbf24">STAGE 4</span>
+        <span class="badge b-wide">WIDE: ORDERBY</span>
+        <span class="badge b-narrow">+ NARROW: WITHCOLUMN</span>
+      </div>
+      <div class="ops">
+        <div class="op op-wide">📊 T5: t4.orderBy([cols]) → t5</div>
+        <div class="op op-narrow">➕ T6: t5.withColumn(...) → t6</div>
+      </div>
+      <div class="tasks-row">
+        <span class="tasks-label">Tasks:</span>
+        <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…200 default</div>
+      </div>
+      <div class="footer">withColumn is NARROW — it piggybacks into Stage 4 after orderBy output. No extra shuffle needed. Both T5 and T6 run in same stage.</div>
+    </div>
+
+    <div class="shuffle-arrow">
+      <div class="shuffle-line"></div>
+      🔀 SHUFFLE 4 — DISTINCT: all rows hashed to deduplicate across partitions — Stage boundary
+      <div class="shuffle-line"></div>
+    </div>
+
+    <div class="stage stage-5">
+      <div class="stage-label">
+        <span style="color:#f87171">STAGE 5</span>
+        <span class="badge b-wide">WIDE: DISTINCT</span>
+        <span class="badge b-action">ACTION: display()</span>
+      </div>
+      <div class="ops">
+        <div class="op op-wide">🎯 T7: t6.distinct().count() → t7 (scalar)</div>
+        <div class="op op-action">👁️ T8: display(t7) → result to Driver</div>
+      </div>
+      <div class="tasks-row">
+        <span class="tasks-label">Tasks:</span>
+        <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…200 default</div>
+      </div>
+      <div class="footer">distinct() deduplicates globally. count() reduces to scalar. display() sends result to Driver. Job 1 ends here.</div>
+    </div>
+
+  </div>
+
+  <div class="summary">
+    <h3>JOB 1 SUMMARY</h3>
+    <div class="sgrid">
+      <div class="sitem">Total Stage Slots: <span>6</span> (Stages 1a, 1b, 2, 3, 4, 5)</div>
+      <div class="sitem">Parallel Stages: <span>1a ∥ 1b</span> (run simultaneously)</div>
+      <div class="sitem">Shuffle Boundaries: <span>4</span> (join, groupBy, orderBy, distinct)</div>
+      <div class="sitem">Wide Transformations: <span>4</span></div>
+      <div class="sitem">Narrow in same stage: <span>T6 withColumn piggybacks Stage 4</span></div>
+      <div class="sitem">Tasks per post-shuffle stage: <span>200 (default)</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- JOB 2 -->
+<div class="job-block">
+  <div class="job-title">⚡ JOB 2 — Triggered by T72: display(t72)</div>
+
+  <div class="warn">⚠️ t7 was computed in Job 1. If NOT cached/persisted, Spark will RECOMPUTE the entire Job 1 DAG to get t7 again before running Job 2. Always cache t7 if reusing it!</div>
+
+  <div class="flow" style="margin-top:14px">
+
+    <div class="parallel">
+      <div class="stage stage-p">
+        <div class="stage-label">
+          <span style="color:#c084fc">STAGE 1a</span>
+          <span class="badge b-input">t7 (from cache or recomputed)</span>
+        </div>
+        <div class="ops">
+          <div class="op op-narrow">♻️ Read t7 — result of Job 1</div>
+        </div>
+        <div class="tasks-row">
+          <span class="tasks-label">Tasks:</span>
+          <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…N partitions of t7</div>
+        </div>
+        <div class="footer">If cached: reads from executor memory. If not: replays full Job 1 DAG (expensive!).</div>
+      </div>
+
+      <div class="stage stage-p">
+        <div class="stage-label">
+          <span style="color:#c084fc">STAGE 1b</span>
+          <span class="badge b-input">INPUT</span>
+          <span class="badge b-wide">WIDE: DISTINCT</span>
+        </div>
+        <div class="ops">
+          <div class="op op-narrow">📥 Scan source → t2 (re-read!)</div>
+          <div class="op op-wide">🎯 T21: t2.distinct() → t21</div>
+        </div>
+        <div class="tasks-row">
+          <span class="tasks-label">Tasks:</span>
+          <div class="task">Scan tasks (1/partition)</div><div class="task">+ 200 shuffle tasks</div>
+        </div>
+        <div class="footer">t2 is re-scanned from source (unless cached). distinct() requires its own internal shuffle — adds a sub-stage within this branch.</div>
+      </div>
+    </div>
+
+    <div class="shuffle-arrow">
+      <div class="shuffle-line"></div>
+      🔀 SHUFFLE 5 — JOIN: t7 and t21 shuffled by join key — Stage boundary
+      <div class="shuffle-line"></div>
+    </div>
+
+    <div class="stage stage-j2">
+      <div class="stage-label">
+        <span style="color:#2dd4bf">STAGE 2</span>
+        <span class="badge b-wide">WIDE: JOIN</span>
+        <span class="badge b-action">ACTION: display()</span>
+      </div>
+      <div class="ops">
+        <div class="op op-wide">🔗 T42: t7.join(t21) → t72</div>
+        <div class="op op-action">👁️ T72: display(t72) → result to Driver</div>
+      </div>
+      <div class="tasks-row">
+        <span class="tasks-label">Tasks:</span>
+        <div class="task">Task 1</div><div class="task">Task 2</div><div class="task">…200 default</div>
+      </div>
+      <div class="footer">Join output sent directly to display(). Job 2 ends here.</div>
+    </div>
+
+  </div>
+
+  <div class="summary">
+    <h3>JOB 2 SUMMARY</h3>
+    <div class="sgrid">
+      <div class="sitem">Total Stage Slots: <span>3</span> (1a ∥ 1b, then Stage 2)</div>
+      <div class="sitem">Parallel Stages: <span>1a ∥ 1b</span></div>
+      <div class="sitem">Shuffle Boundaries: <span>2</span> (distinct inside 1b, join at Stage 2)</div>
+      <div class="sitem">Wide Transformations: <span>2</span></div>
+      <div class="sitem">Critical risk: <span>t7 not cached = Job 1 full rerun</span></div>
+      <div class="sitem">Optimization: <span>t7.cache() after Job 1</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- Grand summary -->
+<div class="summary">
+  <h3>COMPLETE PICTURE — BOTH JOBS</h3>
+  <div class="sgrid">
+    <div class="sitem">Total Actions (Jobs): <span>2</span> — display(t7), display(t72)</div>
+    <div class="sitem">Total Shuffles: <span>4 (Job 1) + 2 (Job 2) = 6</span></div>
+    <div class="sitem">Job 1 Stages: <span>1a∥1b → 2 → 3 → 4 → 5</span></div>
+    <div class="sitem">Job 2 Stages: <span>1a∥1b → 2</span></div>
+    <div class="sitem">Tasks per stage: <span>= number of partitions (200 post-shuffle default)</span></div>
+    <div class="sitem">Key rule: <span>Exchanges in explain() = shuffle count = stages - 1</span></div>
+  </div>
+</div>
+
+</body>
+</html>
